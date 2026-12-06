@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamSTEPPS Supplemental Module — The ROTATE System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1228; --navy-mid: #121A38; --navy-light: #1A2448;
+    --purple: #6B3FA0; --coral: #E05A2B; --gold: #F0A030; --gold-light: #F8C060;
+    --blue-accent: #4A7ED8; --white: #FFFFFF; --off-white: #EEF2FA;
+    --text-muted: #7A90B8; --text-secondary: #B8C8E0;
+    --sunrise: linear-gradient(90deg, #5B3A8C 0%, #C84B6E 40%, #E8722A 70%, #F0A030 100%);
+    --sunrise-vert: linear-gradient(180deg, #5B3A8C 0%, #C84B6E 45%, #E8722A 80%, #F0A030 100%);
+    --sunrise-btn: linear-gradient(180deg, #E8803A 0%, #D45F20 50%, #C04A10 100%);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; font-weight: 300; background: var(--navy); color: var(--text-secondary); overflow-x: hidden; line-height: 1.8; }
+  ::selection { background: rgba(240,160,48,0.25); }
+
+  /* page shell */
+  .page { max-width: 760px; margin: 0 auto; padding: 8rem 1.5rem 2rem; }
+  .page-wide { max-width: 1000px; }
+
+  /* page hero */
+  .page-eyebrow { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.78rem; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .page-rule { width: 56px; height: 4px; background: var(--sunrise); margin-bottom: 1.8rem; }
+  h1.page-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2.6rem, 7vw, 4.4rem);
+    line-height: 1.0; letter-spacing: 0.01em; color: var(--white); margin-bottom: 1.2rem; }
+  .page-lede { font-size: clamp(1.1rem, 2.6vw, 1.35rem); color: var(--text-secondary); font-weight: 300; max-width: 60ch; }
+  .page-lede strong { color: var(--off-white); font-weight: 500; }
+
+  /* source banner */
+  .source-banner { margin: 2.2rem 0 0; padding: 1.2rem 1.5rem; background: var(--navy-mid);
+    border-left: 3px solid; border-image: var(--sunrise-vert) 1; font-size: 0.92rem; color: var(--text-muted); }
+  .source-banner strong { color: var(--text-secondary); font-weight: 500; }
+
+  /* content */
+  .content { margin-top: 3rem; }
+  .content h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.7rem;
+    color: var(--off-white); letter-spacing: 0.01em; margin: 2.8rem 0 0.4rem; }
+  .content h2 .h2-num { color: var(--gold); font-size: 1.1rem; margin-right: 0.6rem; vertical-align: 0.1em; }
+  .content h3 { font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600; font-size: 1.12rem;
+    color: var(--text-secondary); margin: 1.8rem 0 0.3rem; }
+  .content p { margin-bottom: 1.1rem; }
+  .content p strong, .content li strong { color: var(--off-white); font-weight: 500; }
+  .content .lead-para { font-size: 1.12rem; color: var(--text-secondary); }
+  .section-divider { width: 100%; height: 1px; background: var(--navy-light); margin: 2.6rem 0; border: none; }
+
+  .pullquote { margin: 2.4rem 0; padding: 0 0 0 1.6rem; border-left: 3px solid var(--gold);
+    font-family: 'Barlow', sans-serif; font-weight: 300; font-size: 1.3rem; font-style: italic;
+    color: var(--off-white); line-height: 1.6; }
+  .pullquote cite { display: block; margin-top: 0.7rem; font-size: 0.82rem; font-style: normal;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); font-family: 'Barlow Semi Condensed', sans-serif; }
+
+  .pillars-inline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--navy-light);
+    border: 1px solid var(--navy-light); margin: 2rem 0; }
+  .pillar-cell { background: var(--navy-mid); padding: 1.4rem 1.3rem; }
+  .pillar-cell .pc-num { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.4rem;
+    background: var(--sunrise); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .pillar-cell .pc-name { font-family: 'Barlow Semi Condensed', sans-serif; font-weight: 600; font-size: 0.96rem;
+    color: var(--off-white); letter-spacing: 0.06em; text-transform: uppercase; margin: 0.4rem 0 0.5rem; }
+  .pillar-cell .pc-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .pillars-inline { grid-template-columns: 1fr; } }
+
+  /* forthcoming card */
+  .forthcoming { margin: 3rem 0 0; padding: 1.8rem 1.8rem; background: var(--navy-mid); border: 1px solid var(--navy-light); border-radius: 3px; }
+  .forthcoming .fc-tab { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue-accent); margin-bottom: 0.7rem; }
+  .forthcoming p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+  .forthcoming p strong { color: var(--text-secondary); font-weight: 500; }
+
+  /* CTA row */
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 3rem; }
+  .btn-primary { font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.85rem 1.6rem; background: var(--sunrise-btn); color: var(--white);
+    text-decoration: none; border-radius: 2px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); transition: opacity 0.2s; }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-ghost { font-family: 'Barlow Condensed', sans-serif; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.85rem 1.6rem; background: transparent; color: var(--text-secondary);
+    border: 1px solid var(--navy-light); text-decoration: none; border-radius: 2px; transition: 0.2s; }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+  /* foundations page */
+  .foundations-meta { display: flex; gap: 0; margin: 2.4rem 0 0; border: 1px solid var(--navy-light); flex-wrap: wrap; }
+  .fm-item { flex: 1; min-width: 150px; padding: 1.1rem 1.4rem; border-right: 1px solid var(--navy-light); }
+  .fm-item:last-child { border-right: none; }
+  .fm-label { display: block; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .fm-value { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 1rem; color: var(--off-white); font-weight: 500; }
+  .fm-price .fm-value { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.8rem;
+    background: var(--sunrise); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  @media (max-width: 560px) { .fm-item { border-right: none; border-bottom: 1px solid var(--navy-light); flex-basis: 100%; } .fm-item:last-child { border-bottom: none; } }
+
+  .foundations-cta { margin: 2.6rem 0 0; padding: 1.8rem; background: var(--navy-mid); border: 1px solid var(--navy-light); border-radius: 3px; }
+  .foundations-cta .fc-head { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--white); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .foundations-cta p { margin: 0 0 1.2rem; font-size: 0.92rem; color: var(--text-muted); }
+  .waitlist-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .waitlist-input { flex: 1; min-width: 200px; padding: 0.75rem 1rem; background: var(--navy); border: 1px solid var(--navy-light);
+    border-radius: 2px; color: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.95rem; }
+  .waitlist-input::placeholder { color: var(--text-muted); }
+  .waitlist-input:focus { outline: none; border-color: var(--gold); }
+  .waitlist-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.75rem 1.6rem; background: var(--sunrise-btn); color: var(--white); border: none;
+    border-radius: 2px; cursor: pointer; transition: opacity 0.2s; }
+  .waitlist-btn:hover { opacity: 0.9; }
+
+/* ===== UNIFIED NAV (dropdowns + hamburger) ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 3rem; display: flex; align-items: center; justify-content: space-between;
+    background: rgba(11, 18, 40, 0.94); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(240,160,48,0.12);
+  }
+  .nav-logo-text {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.5rem;
+    letter-spacing: 0.1em; background: var(--sunrise);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; margin: 0; padding: 0; }
+  .nav-links > li { position: relative; }
+  .nav-links a, .nav-trigger {
+    font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s; background: none; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+  }
+  .nav-trigger-link { padding: 0; }
+  .nav-links a:hover, .nav-trigger:hover, .nav-item:hover > .nav-trigger { color: var(--white); }
+  .nav-item.current > a, .nav-item.current > .nav-trigger { color: var(--white); }
+  .nav-caret { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-1px); transition: transform 0.2s; opacity: 0.7; }
+  .nav-item:hover .nav-caret { transform: rotate(225deg) translateY(-1px); opacity: 1; }
+
+  /* dropdown menus */
+  .nav-menu {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px);
+    min-width: 210px; background: var(--navy-mid); border: 1px solid var(--navy-light);
+    border-radius: 3px; padding: 0.5rem 0; box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+    opacity: 0; visibility: hidden; transition: opacity 0.2s, transform 0.2s; list-style: none; margin: 0;
+  }
+  .nav-menu::before { content: ""; position: absolute; top: -8px; left: 0; right: 0; height: 8px; }
+  .nav-item:hover .nav-menu, .nav-item:focus-within .nav-menu {
+    opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+  }
+  .nav-menu li a {
+    display: block; padding: 0.6rem 1.3rem; font-size: 0.74rem; letter-spacing: 0.1em;
+    color: var(--text-secondary); white-space: nowrap; border-left: 2px solid transparent;
+  }
+  .nav-menu li a:hover { color: var(--white); background: var(--navy-light); border-left-color: var(--gold); }
+  .nav-menu .menu-sub { font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.16em; padding: 0.2rem 1.3rem 0.4rem; text-transform: uppercase; }
+
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; padding: 0.5rem 1.4rem;
+    background: var(--sunrise-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.2);
+    color: var(--white); border: none; border-radius: 2px; text-decoration: none; transition: opacity 0.2s; white-space: nowrap;
+  }
+  .nav-cta:hover { opacity: 0.88; }
+  .nav-right { display: flex; align-items: center; gap: 1.6rem; }
+
+  /* hamburger */
+  .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 6px; z-index: 120; }
+  .nav-burger span { display: block; width: 24px; height: 2px; background: var(--off-white); transition: transform 0.25s, opacity 0.25s; }
+  .nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-burger.open span:nth-child(2) { opacity: 0; }
+  .nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* mobile drawer */
+  .nav-scrim { position: fixed; inset: 0; background: rgba(5,9,20,0.6); opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 110; }
+  .nav-scrim.open { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-burger { display: flex; margin-left: auto; order: 3; }
+    .nav-right { display: none; }
+    .nav-links {
+      position: fixed; top: 0; right: 0; height: 100vh; width: 300px; max-width: 84vw;
+      flex-direction: column; align-items: flex-start; gap: 0; padding: 5rem 0 2rem;
+      background: var(--navy-mid); border-left: 1px solid var(--navy-light);
+      transform: translateX(100%); transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto;
+    }
+    .nav-links.open { transform: translateX(0); }
+    .nav-links > li { width: 100%; }
+    .nav-links > li > a, .nav-trigger { width: 100%; padding: 0.9rem 1.6rem; font-size: 0.84rem; justify-content: space-between; }
+    .nav-caret { transform: rotate(45deg); }
+    .nav-item.expanded .nav-caret { transform: rotate(225deg); }
+    .nav-menu {
+      position: static !important; transform: none !important; opacity: 1; visibility: visible;
+      min-width: 0; width: 100%; left: auto; right: auto;
+      background: var(--navy); border: none; border-radius: 0; box-shadow: none; padding: 0;
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+    }
+    .nav-menu::before { display: none; }
+    .nav-menu li { width: 100%; }
+    .nav-item.expanded .nav-menu { max-height: 400px; }
+    .nav-menu li a { padding: 0.7rem 2.4rem; width: 100%; white-space: normal; }
+    .nav-menu .menu-sub { padding-left: 2.4rem; }
+    .nav-drawer-cta { display: block; margin: 1.4rem 1.6rem 0; }
+  }
+
+/* ===== UNIFIED FOOTER ===== */
+  .site-footer { background: var(--navy-mid); border-top: 1px solid var(--navy-light); padding: 3.5rem 3rem 2rem; }
+  .footer-top { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+  .footer-brand { max-width: 320px; }
+  .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.6rem; letter-spacing: 0.1em;
+    background: var(--sunrise); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .footer-tagline { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-muted); margin-top: 0.6rem; line-height: 1.7; }
+  .footer-tagline span { color: var(--gold); }
+  .footer-cols { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .footer-col { display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col-head { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.66rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .footer-col a { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.04em;
+    color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-copy { max-width: 1100px; margin: 2.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--navy-light);
+    font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-muted); text-align: center; }
+  @media (max-width: 700px) { .site-footer { padding: 3rem 1.5rem 2rem; } .footer-top { flex-direction: column; gap: 2.5rem; } .footer-cols { gap: 2rem; } }
+
+
+  /* TeamSTEPPS pages */
+  .page-wide { max-width: 1000px; }
+  .sec { margin-top: 4.5rem; }
+  .sec-label { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .sec-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.08; text-transform: uppercase; letter-spacing: 0.02em; color: var(--white); margin-bottom: 1.1rem; }
+  .sec-title span { background: var(--sunrise); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .sec p { margin-bottom: 1.1rem; max-width: 66ch; }
+  .sec strong { color: var(--off-white); font-weight: 500; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--navy-light); border: 1px solid var(--navy-light); margin: 2rem 0; }
+  .duo-cell { background: var(--navy-mid); padding: 1.8rem; position: relative; }
+  .duo-cell::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .duo-yes::before { background: linear-gradient(90deg, #4A7ED8, #5B3A8C); }
+  .duo-no::before { background: linear-gradient(90deg, #C84B6E, #F0A030); }
+  .duo-tag { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .duo-yes .duo-tag { color: #4A7ED8; } .duo-no .duo-tag { color: #C84B6E; }
+  .duo-cell p { margin: 0; font-size: 1rem; color: var(--text-secondary); }
+  .chain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+  .chain-step { background: var(--navy-mid); border-top: 3px solid var(--gold); padding: 1.4rem; }
+  .chain-step:nth-child(1) { border-top-color: #4A7ED8; } .chain-step:nth-child(3) { border-top-color: #C84B6E; }
+  .chain-n { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .chain-step p { margin: 0; font-size: 0.95rem; color: var(--text-secondary); }
+  .spectrum { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #4A7ED8 0%, #2AAB6E 50%, #C84B6E 100%); margin: 2.2rem 0 0.5rem; }
+  .spectrum-labels { display: flex; justify-content: space-between; font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.6rem; }
+  .callout { margin: 1.8rem 0; padding: 1.4rem 1.6rem; background: var(--navy-mid); border-left: 3px solid; border-image: var(--sunrise-vert) 1; font-size: 1rem; color: var(--text-secondary); max-width: 70ch; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+  .trio-card { background: var(--navy-mid); padding: 1.6rem; border-top: 3px solid var(--gold); }
+  .trio-card:nth-child(1) { border-top-color: #4A7ED8; } .trio-card:nth-child(3) { border-top-color: #C84B6E; }
+  .trio-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--white); margin-bottom: 0.6rem; }
+  .trio-card p { margin: 0; font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+  .skills { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0 2rem; }
+  .skill { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); padding: 0.7rem 1.1rem; background: var(--navy-light); border: 1px solid rgba(240,160,48,0.18); }
+  .skill b { color: var(--gold); margin-right: 0.5rem; font-weight: 800; }
+  .kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .kit-item { background: var(--navy-mid); border: 1px solid var(--navy-light); padding: 1.3rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); }
+  .kit-item::before { content: ''; display: block; width: 28px; height: 3px; background: var(--sunrise); margin-bottom: 0.8rem; }
+  .final-cta { margin-top: 5rem; padding: 3.2rem 2rem; text-align: center; background: var(--navy-mid); border: 1px solid rgba(240,160,48,0.2); position: relative; }
+  .final-cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--sunrise); }
+  .final-cta h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.6rem); text-transform: uppercase; line-height: 1.1; color: var(--white); margin-bottom: 0.9rem; }
+  .final-cta p { max-width: 52ch; margin: 0 auto 1.8rem; color: var(--text-secondary); }
+  .btn-big { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 1.1rem 2.6rem;
+    background: var(--sunrise-btn); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.2); color: var(--white); border-radius: 2px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; border: none; cursor: pointer; }
+  .btn-big:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-outline { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 1.05rem 2.4rem;
+    background: transparent; border: 1px solid var(--gold); color: var(--gold-light); border-radius: 2px; text-decoration: none; transition: background 0.2s; }
+  .btn-outline:hover { background: rgba(240,160,48,0.1); }
+  .offers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .offer { background: var(--navy-mid); border: 1px solid var(--navy-light); padding: 2.2rem 2rem; display: flex; flex-direction: column; position: relative; }
+  .offer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--sunrise); }
+  .offer-tag { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .offer-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.7rem; line-height: 1.1; text-transform: uppercase; color: var(--white); margin-bottom: 0.8rem; }
+  .offer-price { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 3rem; line-height: 1; background: var(--sunrise); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .offer-unit { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1.2rem; }
+  .offer p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .offer ul { list-style: none; margin: 0 0 1.8rem; padding: 0; flex: 1; }
+  .offer li { font-size: 0.92rem; color: var(--text-secondary); padding: 0.4rem 0 0.4rem 1.2rem; position: relative; }
+  .offer li::before { content: '—'; position: absolute; left: 0; color: var(--text-muted); }
+  .offer .btn-big, .offer .btn-outline { text-align: center; }
+  @media (max-width: 760px) { .duo, .chain, .trio, .offers { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo-text">ROTATE</a>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li class="nav-item" data-dd>
+      <a href="index.html" class="nav-trigger nav-trigger-link">ROTATE <span class="nav-caret"></span></a>
+      <ul class="nav-menu">
+        <li class="menu-sub">On This Page</li>
+        <li><a href="index.html#doctrine">The Problem</a></li>
+        <li><a href="index.html#foundational-claims">Foundational Claims</a></li>
+        <li><a href="index.html#protocol">The Protocol</a></li>
+        <li><a href="index.html#pedigree">Pedigree</a></li>
+        <li><a href="index.html#verticals">Applications</a></li>
+      </ul>
+    </li>
+    <li class="nav-item" data-dd>
+      <a href="doctrine.html" class="nav-trigger nav-trigger-link">Doctrine <span class="nav-caret"></span></a>
+      <ul class="nav-menu">
+        <li class="menu-sub">On This Page</li>
+        <li><a href="doctrine.html#csrm">The Doctrine</a></li>
+        <li><a href="doctrine.html#failure-taxonomy">Failure Taxonomy</a></li>
+        <li><a href="doctrine.html#threat-management">Threat Management</a></li>
+        <li><a href="doctrine.html#protocols">The Protocols</a></li>
+        <li><a href="doctrine.html#design-spec">Design Specification</a></li>
+      </ul>
+    </li>
+    <li class="nav-item" data-dd>
+      <button class="nav-trigger">Courses <span class="nav-caret"></span></button>
+      <ul class="nav-menu">
+        <li class="menu-sub">Curriculum</li>
+        <li><a href="psychological_safety_course.html">Psychological Safety</a></li>
+        <li><a href="foundations.html">ROTATE Foundations</a></li>
+      </ul>
+    </li>
+    <li class="nav-item current"><a href="teamstepps.html">TeamSTEPPS</a></li>
+    <li class="nav-item"><a href="more-reading.html">More Reading</a></li>
+    <li class="nav-drawer-cta" style="display:none;"><a href="index.html#start" class="nav-cta">Begin Free &rarr;</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="index.html#start" class="nav-cta">Begin Free &rarr;</a>
+  </div>
+  <div class="nav-scrim" id="navScrim"></div>
+</nav>
+
+<div class="page page-wide reveal">
+  <div class="page-eyebrow">For Hospitals Installing TeamSTEPPS</div>
+  <div class="page-rule"></div>
+  <h1 class="page-title">TeamSTEPPS<br>Supplemental Module</h1>
+  <p class="page-lede">TeamSTEPPS gives your teams the tools. The ROTATE&trade; System builds the <strong>culture that makes them work</strong>.</p>
+
+  <section class="sec">
+    <div class="sec-label">The Gap in the Rollout</div>
+    <h2 class="sec-title">The Tools Install.<br><span>The Culture Does Not.</span></h2>
+    <p>TeamSTEPPS adapts aviation Crew Resource Management for medicine. Aviation CRM runs on a culture built over fifty years. That culture isn&rsquo;t included in the TeamSTEPPS curriculum. The ROTATE System gives you procedures to build it.</p>
+    <p>TeamSTEPPS teaches DESC, CUS, and the two challenge rule. What about humility signaling, explicit intervention permission, relational repair, and fight or flight override?</p>
+    <div class="duo">
+      <div class="duo-cell duo-yes"><div class="duo-tag">TeamSTEPPS gives you</div><p>Named tools, shared language, and a defined set of team behaviors.</p></div>
+      <div class="duo-cell duo-no"><div class="duo-tag">TeamSTEPPS doesn&rsquo;t give you</div><p>Tools and procedures for building the culture that underpins the system.</p></div>
+    </div>
+    <div class="pullquote">Cognitive tools are useless if the thinking brain is offline.</div>
+    <div class="callout"><strong>Doctrinal statement.</strong> Cognition and emotion are co-equal engineering variables. Disentangling emotion from cognitive performance training is a paradigm shift with profound impact.</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">Why It Matters at the Bedside</div>
+    <h2 class="sec-title">Why a Trained Team<br><span>Still Gets It Wrong</span></h2>
+    <div class="chain">
+      <div class="chain-step"><div class="chain-n">1 &middot; Threat Response</div><p>A threat response takes a person outside the personal envelope of tolerance.</p></div>
+      <div class="chain-step"><div class="chain-n">2 &middot; Cognition Affected</div><p>Cognition is affected, and cognitive integrity is reduced.</p></div>
+      <div class="chain-step"><div class="chain-n">3 &middot; Threats Persist</div><p>Reduced cognitive integrity opens the door for threats to persist.</p></div>
+    </div>
+    <div class="spectrum"></div>
+    <div class="spectrum-labels"><span>Down-regulated</span><span>Regulated</span><span>Up-regulated</span></div>
+    <p>A junior nurse who sees a problem but fears the cost of challenging the senior surgeon is experiencing a relational threat response. The TeamSTEPPS tools exist, but they aren&rsquo;t accessible under relational threat. The nurse needs a way to override the threat response or the tools will stay locked in the tool box.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">The Idea</div>
+    <h2 class="sec-title">Security Is<br><span>a Resource</span></h2>
+    <p>The ROTATE System operationalizes interpersonal relationships in the workplace by treating emotional security as a resource that must be managed, spent wisely, and safeguarded.</p>
+    <div class="trio">
+      <div class="trio-card"><div class="trio-name">Managed</div><p>Emotional security is how I feel now: the absence of the perception of threat to survival or social exclusion. Without tools for managing insecurity, performance suffers.</p></div>
+      <div class="trio-card"><div class="trio-name">Spent Wisely</div><p>Relational security is how I expect to feel if I act: the belief that good-faith actions and honest expressions will not produce insecurity through social threat. Damaging relational security has downstream effects on team effectiveness.</p></div>
+      <div class="trio-card"><div class="trio-name">Safeguarded</div><p>Trust breaks when a relational behavior produces insecurity. Only proper repair restores it.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">The Mechanism</div>
+    <h2 class="sec-title">Secure Relationship<br><span>Management</span></h2>
+    <p>Six interpersonal skills and six personal skills, plus two mental protocols, give your teams procedures for the emotional side of team performance.</p>
+    <div class="sec-label" style="margin-top:1.8rem;color:var(--text-muted);">Interpersonal Relational Skills</div>
+    <div class="skills">
+      <div class="skill"><b>1</b>Nervous System Awareness</div>
+      <div class="skill"><b>2</b>Emotional Regulation</div>
+      <div class="skill"><b>3</b>Inter-Nervous System Communication</div>
+      <div class="skill"><b>4</b>Emotional Honesty</div>
+      <div class="skill"><b>5</b>Dysregulation Avoidance</div>
+      <div class="skill"><b>6</b>Behavioral Control</div>
+    </div>
+    <div class="sec-label" style="color:var(--text-muted);">Personal Emotional Skills</div>
+    <p>Six personal skills keep the emotional system in the green. Two mental protocols handle what the skills cannot.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-label">What You Get</div>
+    <h2 class="sec-title">An Add-On Module for<br><span>Your TeamSTEPPS Curriculum</span></h2>
+    <p>More return on the TeamSTEPPS investment you already made. Safer care. Better workplace satisfaction. Lower operating cost.</p>
+    <div class="sec-label" style="margin-top:1.8rem;color:var(--text-muted);">Delivered With</div>
+    <div class="kit">
+      <div class="kit-item">Visual aids</div>
+      <div class="kit-item">Pocket cards</div>
+      <div class="kit-item">Samples of behavior sheets</div>
+      <div class="kit-item">Add-on training module</div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="sec-label" style="text-align:center;">Ready to Close the Gap</div>
+    <h2>Give Your TeamSTEPPS Rollout<br>the Culture It Was Missing</h2>
+    <p>Choose the digital kit for self-directed installation, or bring in a training intervention for your teams.</p>
+    <a href="teamstepps-purchase.html" class="btn-big">Purchase Your Supplemental Module &rarr;</a>
+  </section>
+</div>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">ROTATE</div>
+      <div class="footer-tagline">Relationship Operations Training <span>AND</span> Tactical Execution</div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="footer-col-head">The System</div>
+        <a href="doctrine.html">Doctrine</a>
+        <a href="index.html#pedigree">Pedigree</a>
+        <a href="index.html#verticals">Applications</a>
+        <a href="teamstepps.html">TeamSTEPPS Module</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Courses</div>
+        <a href="psychological_safety_course.html">Psychological Safety</a>
+        <a href="foundations.html">ROTATE Foundations</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Library</div>
+        <a href="more-reading.html">More Reading</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">&copy; 2026 The ROTATE System LLC &middot; All Rights Reserved &middot; therotatesystem.com</div>
+</footer>
+
+<script>
+  (function(){
+    var burger = document.getElementById('navBurger');
+    var links = document.getElementById('navLinks');
+    var scrim = document.getElementById('navScrim');
+    var isMobile = function(){ return window.matchMedia('(max-width: 900px)').matches; };
+    function closeNav(){ burger.classList.remove('open'); links.classList.remove('open'); scrim.classList.remove('open'); }
+    if (burger) {
+      burger.addEventListener('click', function(){
+        var open = links.classList.toggle('open');
+        burger.classList.toggle('open', open);
+        scrim.classList.toggle('open', open);
+      });
+    }
+    if (scrim) scrim.addEventListener('click', closeNav);
+
+    // On mobile, tapping a dropdown trigger expands its submenu instead of navigating.
+    document.querySelectorAll('.nav-item[data-dd] > .nav-trigger').forEach(function(t){
+      t.addEventListener('click', function(e){
+        if (isMobile()) {
+          e.preventDefault();
+          e.stopPropagation();
+          t.parentElement.classList.toggle('expanded');
+        }
+        // desktop: if it's a link (ROTATE/Doctrine), let it navigate normally
+      });
+    });
+
+    // Close drawer when an actual destination link inside the drawer is tapped
+    // (exclude the dropdown trigger links, which only expand on mobile).
+    document.querySelectorAll('#navLinks a:not(.nav-trigger-link)').forEach(function(a){
+      a.addEventListener('click', function(){ if (isMobile()) closeNav(); });
+    });
+  })();
+</script>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('visible'); observer.unobserve(el.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
